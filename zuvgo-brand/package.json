@@ -1,0 +1,16 @@
+{
+  "name": "zuvgo-brand",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "ZUVGO brand identity: logo concepts, tokens, boards",
+  "scripts": {
+    "stage1": "node src/build-stage1.mjs && node src/render.mjs stage1"
+  },
+  "dependencies": {
+    "@fontsource/montserrat": "^5.1.0",
+    "@fontsource/poppins": "^5.1.0",
+    "@fontsource/fraunces": "^5.1.0",
+    "@fontsource/dm-sans": "^5.1.0"
+  }
+}

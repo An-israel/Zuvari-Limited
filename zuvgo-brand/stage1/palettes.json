@@ -1,0 +1,134 @@
+{
+  "option1": {
+    "id": "option1",
+    "name": "Option 1 · Owner’s palette",
+    "note": "Exactly the five values the owner chose. Nothing changed.",
+    "colours": [
+      {
+        "key": "forest",
+        "name": "Deep Forest Green",
+        "hex": "#123D36",
+        "role": "Primary: header, buttons, links",
+        "pantone": "3435 C"
+      },
+      {
+        "key": "cream",
+        "name": "Warm Cream",
+        "hex": "#F7F5EF",
+        "role": "Section backgrounds",
+        "pantone": "7499 C (lighter)"
+      },
+      {
+        "key": "white",
+        "name": "White",
+        "hex": "#FFFFFF",
+        "role": "Main background, product cards",
+        "pantone": "n/a (paper)"
+      },
+      {
+        "key": "charcoal",
+        "name": "Charcoal",
+        "hex": "#222222",
+        "role": "Text, headings, descriptions",
+        "pantone": "Black 7 C"
+      },
+      {
+        "key": "gold",
+        "name": "Muted Gold",
+        "hex": "#D5A34B",
+        "role": "Decorative accent, logo on forest",
+        "pantone": "7407 C"
+      }
+    ],
+    "changes": []
+  },
+  "option2": {
+    "id": "option2",
+    "name": "Option 2 · Refined",
+    "note": "The same five colours, nudged only where it helps print, warmth or contrast, plus one new text-safe gold.",
+    "colours": [
+      {
+        "key": "forest",
+        "name": "Deep Forest Green",
+        "hex": "#123D36",
+        "role": "Primary: header, buttons, links",
+        "pantone": "3435 C"
+      },
+      {
+        "key": "cream",
+        "name": "Warm Cream",
+        "hex": "#F6F2E8",
+        "role": "Section backgrounds",
+        "pantone": "7499 C (lighter)"
+      },
+      {
+        "key": "white",
+        "name": "White",
+        "hex": "#FFFFFF",
+        "role": "Main background, product cards",
+        "pantone": "n/a (paper)"
+      },
+      {
+        "key": "charcoal",
+        "name": "Green-black Charcoal",
+        "hex": "#1F2421",
+        "role": "Text, headings, descriptions",
+        "pantone": "Black 7 C"
+      },
+      {
+        "key": "gold",
+        "name": "Muted Gold",
+        "hex": "#D5A34B",
+        "role": "Decorative accent, logo on forest",
+        "pantone": "7407 C"
+      },
+      {
+        "key": "antique",
+        "name": "Antique Gold (new)",
+        "hex": "#886830",
+        "role": "Gold-toned TEXT on cream or white",
+        "pantone": "7554 C"
+      }
+    ],
+    "changes": [
+      [
+        "Warm Cream",
+        "#F7F5EF → #F6F2E8",
+        "On uncoated packaging stock the original reads almost white. A touch more yellow keeps cream visibly different from white on boxes and tags."
+      ],
+      [
+        "Charcoal",
+        "#222222 → #1F2421",
+        "A faint green undertone so body text sits harmoniously beside forest green. Contrast on cream stays above 14:1."
+      ],
+      [
+        "Antique Gold (new)",
+        "adds #886830",
+        "Muted Gold fails as text on light backgrounds. This darker gold passes AA, so gold-toned headings or links become possible without breaking accessibility."
+      ],
+      [
+        "Forest and Muted Gold",
+        "unchanged",
+        "Both already work. Gold on forest passes AA at 5.25:1."
+      ]
+    ]
+  },
+  "functional": [
+    {
+      "name": "Success",
+      "hex": "#1E7F4F"
+    },
+    {
+      "name": "Warning",
+      "hex": "#8A5A00"
+    },
+    {
+      "name": "Error",
+      "hex": "#B42318"
+    },
+    {
+      "name": "Info",
+      "hex": "#1D5E8C"
+    }
+  ]
+}
