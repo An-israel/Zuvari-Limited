@@ -25,3 +25,13 @@ Rebuild: `npm install && npm run stage1`
 - The tagline in the SVG exports is set in HTML on the board, not outlined. Outlining happens in Stage 2 for the chosen concept.
 - Pantone numbers and CMYK are approximate; proof on the real stock before print.
 - No trademark clearance has been done. Run a UK IPO search before committing to print.
+
+## Round 2 (logo exploration after owner feedback)
+
+Owner kept concept A and asked for every logo type to be explored, plus colour options.
+
+- `round2/board.html`, `round2/png/`, `round2/ZUVGO_round2_board.pdf` — the 10-slide board
+- `round2/logos/{forest,navy,teal,terra}/` — every concept as standalone SVG (primary, symbol; light, reversed, mono)
+- `src/round2.mjs` — the concepts (wordmarks W1/W2, pictorial P1/P2, abstract X1/X2, combinations K1 to K4, emblems E1/E2), palette-switchable
+- Rebuild: `npm run round2`
+- W2 letters and emblem ring text are outlined from open-licence fonts (SIL OFL 1.1).

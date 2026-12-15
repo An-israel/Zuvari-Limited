@@ -34,7 +34,7 @@ function pal(id, mode) {
 
 const poly = (pts, tx = 0, ty = 0) => pts.map((p) => `${(p[0] + tx).toFixed(2)} ${(p[1] + ty).toFixed(2)}`).join('L');
 
-function iconInner(id, p) {
+export function iconInner(id, p) {
   if (id === 'D') {
     // Z as a folded ribbon: crisp geometry, two small crease facets in the accent colour.
     const W = 70, Hh = 70, t = 15, ox = 15, oy = 15;

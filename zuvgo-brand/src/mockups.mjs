@@ -1,5 +1,9 @@
 // Flat, self-drawn mockups (no third-party mockup files). Pure HTML/CSS + the logo SVGs.
-import { horizontalSvg, stackedSvg, iconSvg, C } from './concepts.mjs';
+import { horizontalSvg as h1, stackedSvg as s1, iconSvg as i1, C } from './concepts.mjs';
+
+// A logo adapter exposes h(mode, height), s(mode, width), i(mode, size). A string means a round-1 concept id.
+const ad = (x) => (typeof x === 'string' ? { h: (m, ht) => h1(x, m, { height: ht }), s: (m, w) => s1(x, m, { width: w }), i: (m, sz) => i1(x, m, { size: sz }) } : x);
+
 
 const bars = (n, seed = 7) => {
   let x = 0, s = '';
@@ -14,10 +18,11 @@ const bars = (n, seed = 7) => {
 };
 
 export function mockWebDesktop(id) {
+  const L = ad(id);
   return `<div class="m m-web">
     <div class="m-announce">Announcement bar · editable in theme settings</div>
     <div class="m-head">
-      ${horizontalSvg(id, 'light', { height: 38 })}
+      ${L.h('light', 38)}
       <div class="m-search"><span>Search for products, e.g. “kitchen storage”</span><b></b></div>
       <div class="m-ico"><u></u><u></u><u></u></div>
     </div>
@@ -26,24 +31,27 @@ export function mockWebDesktop(id) {
 }
 
 export function mockWebMobile(id) {
+  const L = ad(id);
   return `<div class="m m-phone">
-    <div class="m-phone-head"><span class="m-burger"></span>${horizontalSvg(id, 'light', { height: 19 })}<span class="m-ico m-ico-sm"><u></u><u></u></span></div>
+    <div class="m-phone-head"><span class="m-burger"></span>${L.h('light', 19)}<span class="m-ico m-ico-sm"><u></u><u></u></span></div>
     <div class="m-phone-search">Search</div>
     <div class="m-phone-hero">Smart solutions.<br>Better everyday living.<em>Shop Best Sellers</em></div>
   </div>`;
 }
 
 export function mockBox(id) {
+  const L = ad(id);
   return `<div class="m m-box">
     <div class="m-tape"></div>
-    <div class="m-box-logo">${stackedSvg(id, 'rev', { width: 150 })}</div>
+    <div class="m-box-logo">${L.s('rev', 150)}</div>
     <div class="m-box-foot"><span>THIS WAY UP ↑</span><span>Smart Solutions. Better Everyday Living.</span></div>
   </div>`;
 }
 
 export function mockLabel(id) {
+  const L = ad(id);
   return `<div class="m m-label">
-    <div class="m-label-top">${horizontalSvg(id, 'light', { height: 34 })}<span>UK DELIVERY</span></div>
+    <div class="m-label-top">${L.h('light', 34)}<span>UK DELIVERY</span></div>
     <div class="m-label-body">
       <div><small>FROM</small>Zuvari Limited<br>trading as ZUVGO Sales<br>United Kingdom</div>
       <div><small>TO</small>Mrs A. Customer<br>1 Example Street<br>Town, AB1 2CD</div>
@@ -54,16 +62,18 @@ export function mockLabel(id) {
 }
 
 export function mockAvatar(id) {
+  const L = ad(id);
   return `<div class="m m-avatar-row">
-    <div class="m-avatar">${iconSvg(id, 'rev', { size: 84 })}</div>
-    <div class="m-avatar m-avatar-sq">${iconSvg(id, 'light', { size: 84 })}</div>
+    <div class="m-avatar">${L.i('rev', 84)}</div>
+    <div class="m-avatar m-avatar-sq">${L.i('light', 84)}</div>
     <div class="m-profile"><b>@zuvgosales</b><span>Smart Solutions. Better Everyday Living.</span><em>Follow</em></div>
   </div>`;
 }
 
 export function mockShop(id) {
+  const L = ad(id);
   return `<div class="m m-shop">
-    <div class="m-fascia">${horizontalSvg(id, 'rev', { height: 62 })}</div>
+    <div class="m-fascia">${L.h('rev', 62)}</div>
     <div class="m-gold-line"></div>
     <div class="m-window"><div class="m-door"></div><div class="m-glass"><span>Everyday, made easier.</span></div></div>
   </div>`;

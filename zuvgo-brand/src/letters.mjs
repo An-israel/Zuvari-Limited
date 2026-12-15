@@ -54,7 +54,15 @@ function U({ t, round }) {
   };
 }
 
-function V({ t, round }) {
+function V({ t, round, tick }) {
+  if (tick) {
+    // The V as a tick: a short left arm, a long right arm that lifts above cap height.
+    const W = 94, o = t / 2;
+    return {
+      w: W,
+      d: `<path d="M${o} 40L${f(36)} ${H - o}L${f(W - o)} ${f(-8 + o)}" fill="none" stroke="var(--logo-accent, currentColor)" stroke-width="${t}" stroke-linecap="round" stroke-linejoin="round" id="wordmark/V-tick"/>`,
+    };
+  }
   const W = 88;
   if (round) {
     const o = t / 2;
@@ -105,13 +113,13 @@ const builders = { Z, U, V, G, O };
 const DEFAULT_KERN = { ZU: 0, UV: 2, VG: -1, GO: 1 };
 
 export function wordmark(opts = {}) {
-  const { t = 17, round = false, track = 14, house = false, kern = DEFAULT_KERN } = opts;
+  const { t = 17, round = false, track = 14, house = false, tick = false, kern = DEFAULT_KERN } = opts;
   const word = 'ZUVGO';
   let x = 0;
   const parts = [];
   for (let i = 0; i < word.length; i++) {
     const ch = word[i];
-    const g = builders[ch]({ t, round, house: house && ch === 'G' });
+    const g = builders[ch]({ t, round, house: house && ch === 'G', tick });
     parts.push(`<g id="wordmark/${ch}" transform="translate(${f(x)} 0)">${g.d}</g>`);
     x += g.w;
     if (i < word.length - 1) x += track + (kern[ch + word[i + 1]] || 0);
