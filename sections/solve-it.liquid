@@ -1,0 +1,42 @@
+{%- if section.blocks.size > 0 -%}
+<section class="section section--white" aria-labelledby="solve-{{ section.id }}">
+  <div class="container">
+    <div class="section__head"><h2 id="solve-{{ section.id }}">{{ section.settings.heading | escape }}</h2></div>
+    <div class="solve">
+      {%- for block in section.blocks -%}
+        <a class="solve__item reveal" href="{{ block.settings.link | default: routes.all_products_collection_url }}" {{ block.shopify_attributes }}>
+          <h3>{{ block.settings.title | escape }}</h3>
+          {%- if block.settings.text != blank -%}<p>{{ block.settings.text | escape }}</p>{%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Solve a problem",
+  "max_blocks": 8,
+  "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "What do you need to sort out?" }],
+  "blocks": [
+    {
+      "type": "need",
+      "name": "Problem",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Problem", "default": "Cluttered cupboards" },
+        { "type": "text", "id": "text", "label": "Short line", "default": "Storage and organisers" },
+        { "type": "url", "id": "link", "label": "Link (collection, product or search page)" }
+      ]
+    }
+  ],
+  "presets": [{
+    "name": "Solve a problem",
+    "blocks": [
+      { "type": "need", "settings": { "title": "Cluttered cupboards", "text": "Storage and organisers" } },
+      { "type": "need", "settings": { "title": "Slow kitchen jobs", "text": "Handy kitchen helpers" } },
+      { "type": "need", "settings": { "title": "A messy car", "text": "Tidy, clean, organised" } }
+    ]
+  }]
+}
+{% endschema %}

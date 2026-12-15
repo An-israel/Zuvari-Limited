@@ -1,0 +1,47 @@
+{%- comment -%}
+  Product card: photo, name, one-line benefit, price, rating (real reviews only),
+  and a quick "Add to basket" for products without options.
+  Params: product, lazy (boolean), sizes (optional)
+{%- endcomment -%}
+{%- liquid
+  assign card_image = product.featured_media
+  assign benefit = product.metafields.custom.benefit.value
+  assign first_variant = product.selected_or_first_available_variant
+  assign quick_add = false
+  if product.variants.size == 1 and product.available
+    assign quick_add = true
+  endif
+  assign sizes_attr = sizes | default: '(min-width: 1100px) 23vw, (min-width: 750px) 31vw, 47vw'
+  assign lazy_loading = 'lazy'
+  if lazy == false
+    assign lazy_loading = 'eager'
+  endif
+-%}
+<article class="card" data-product-card>
+  <a class="card__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if card_image -%}
+      {{ card_image | image_url: width: 640 | image_tag: loading: lazy_loading, widths: '240, 360, 480, 640', sizes: sizes_attr, alt: card_image.alt | default: product.title, class: 'card__image' }}
+    {%- else -%}
+      <span class="card__placeholder" aria-hidden="true"></span>
+    {%- endif -%}
+    {%- unless product.available -%}<span class="badge badge--muted">Sold out</span>{%- endunless -%}
+  </a>
+  <div class="card__body">
+    <h3 class="card__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+    {%- if benefit != blank -%}<p class="card__benefit">{{ benefit | escape }}</p>{%- endif -%}
+    {% render 'rating', product: product %}
+    {% render 'price', variant: first_variant %}
+    {%- if quick_add -%}
+      {%- form 'product', product, class: 'card__form', data-ajax-cart: '' -%}
+        <input type="hidden" name="id" value="{{ first_variant.id }}">
+        <button type="submit" class="btn btn--secondary btn--block" aria-label="Add {{ product.title | escape }} to basket">
+          <span>Add to basket</span>
+        </button>
+      {%- endform -%}
+    {%- elsif product.available -%}
+      <a href="{{ product.url }}" class="btn btn--secondary btn--block">Choose options</a>
+    {%- else -%}
+      <a href="{{ product.url }}" class="btn btn--ghost btn--block">View details</a>
+    {%- endif -%}
+  </div>
+</article>

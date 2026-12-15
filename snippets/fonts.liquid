@@ -1,0 +1,31 @@
+{%- comment -%}
+  Self-hosted fonts (SIL Open Font Licence 1.1). Only the selected pairing is loaded.
+{%- endcomment -%}
+{%- if settings.heading_font == 'fraunces' -%}
+  {{ 'fraunces-latin-600-normal.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+{%- else -%}
+  {{ 'montserrat-latin-700-normal.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+{%- endif -%}
+{%- if settings.body_font == 'dm-sans' -%}
+  {{ 'dm-sans-latin-400-normal.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+{%- else -%}
+  {{ 'poppins-latin-400-normal.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+{%- endif -%}
+<style>
+  {%- if settings.heading_font == 'fraunces' %}
+  @font-face{font-family:'Fraunces';font-weight:600;font-style:normal;font-display:swap;src:url({{ 'fraunces-latin-600-normal.woff2' | asset_url }}) format('woff2')}
+  @font-face{font-family:'Fraunces';font-weight:700;font-style:normal;font-display:swap;src:url({{ 'fraunces-latin-700-normal.woff2' | asset_url }}) format('woff2')}
+  {%- else %}
+  @font-face{font-family:'Montserrat';font-weight:600;font-style:normal;font-display:swap;src:url({{ 'montserrat-latin-600-normal.woff2' | asset_url }}) format('woff2')}
+  @font-face{font-family:'Montserrat';font-weight:700;font-style:normal;font-display:swap;src:url({{ 'montserrat-latin-700-normal.woff2' | asset_url }}) format('woff2')}
+  {%- endif %}
+  {%- if settings.body_font == 'dm-sans' %}
+  @font-face{font-family:'DM Sans';font-weight:400;font-style:normal;font-display:swap;src:url({{ 'dm-sans-latin-400-normal.woff2' | asset_url }}) format('woff2')}
+  @font-face{font-family:'DM Sans';font-weight:500;font-style:normal;font-display:swap;src:url({{ 'dm-sans-latin-500-normal.woff2' | asset_url }}) format('woff2')}
+  @font-face{font-family:'DM Sans';font-weight:700;font-style:normal;font-display:swap;src:url({{ 'dm-sans-latin-700-normal.woff2' | asset_url }}) format('woff2')}
+  {%- else %}
+  @font-face{font-family:'Poppins';font-weight:400;font-style:normal;font-display:swap;src:url({{ 'poppins-latin-400-normal.woff2' | asset_url }}) format('woff2')}
+  @font-face{font-family:'Poppins';font-weight:500;font-style:normal;font-display:swap;src:url({{ 'poppins-latin-500-normal.woff2' | asset_url }}) format('woff2')}
+  @font-face{font-family:'Poppins';font-weight:600;font-style:normal;font-display:swap;src:url({{ 'poppins-latin-600-normal.woff2' | asset_url }}) format('woff2')}
+  {%- endif %}
+</style>

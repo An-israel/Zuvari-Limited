@@ -1,0 +1,31 @@
+{%- comment -%} Slide-in basket. Re-rendered through the Section Rendering API after each cart change. {%- endcomment -%}
+<dialog id="cart-drawer" class="drawer drawer--right" aria-label="Your basket" data-cart-dialog>
+  <div class="drawer__head">
+    <h2 class="drawer__title">Your basket</h2>
+    <button type="button" class="icon-btn" data-dialog-close aria-label="Close basket">{% render 'icon', name: 'close', size: 26 %}</button>
+  </div>
+  <div class="drawer__body" data-cart-drawer-body>
+    {%- if cart.item_count == 0 -%}
+      <div class="cart-empty">
+        <p>Your basket is empty.</p>
+        <a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">Start shopping</a>
+      </div>
+    {%- else -%}
+      {% render 'cart-lines', cart: cart %}
+    {%- endif -%}
+  </div>
+  {%- if cart.item_count > 0 -%}
+    <div class="drawer__foot">
+      {% render 'cart-summary', cart: cart %}
+      <a class="btn btn--primary btn--block" href="{{ routes.cart_url }}/checkout" onclick="event.preventDefault(); document.getElementById('cart-checkout-form').submit();">Checkout</a>
+      <form id="cart-checkout-form" action="{{ routes.cart_url }}" method="post" hidden>
+        <input type="hidden" name="checkout" value="Checkout">
+      </form>
+      <a class="drawer__link" href="{{ routes.cart_url }}">View full basket</a>
+    </div>
+  {%- endif -%}
+</dialog>
+
+{% schema %}
+{ "name": "Cart drawer" }
+{% endschema %}

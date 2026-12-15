@@ -1,0 +1,28 @@
+<section class="section section--forest">
+  <div class="container news">
+    <h2>{{ section.settings.heading | escape }}</h2>
+    <p>{{ section.settings.text | escape }}</p>
+    {%- form 'customer', class: 'newsletter' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <label class="visually-hidden" for="NewsEmail-{{ section.id }}">Email address</label>
+      <div class="newsletter__row">
+        <input id="NewsEmail-{{ section.id }}" class="input" type="email" name="contact[email]" autocomplete="email" placeholder="Your email address" required>
+        <button class="btn btn--gold" type="submit">Sign up</button>
+      </div>
+      {%- if form.posted_successfully? -%}<p class="form-message form-message--success" role="status">Thank you. You are on the list.</p>{%- endif -%}
+      {%- if form.errors -%}<p class="form-message form-message--error" role="alert">Please check your email address.</p>{%- endif -%}
+      <p class="footer__muted footer__small">See our <a href="{{ routes.privacy_policy_url }}">Privacy Policy</a>. Unsubscribe any time.</p>
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Email sign-up",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "New arrivals and useful tips" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Join our list for new products and practical ideas. No spam." }
+  ],
+  "presets": [{ "name": "Email sign-up" }]
+}
+{% endschema %}

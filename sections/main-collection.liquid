@@ -1,0 +1,92 @@
+{%- liquid
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+-%}
+<div class="container">
+  {% render 'breadcrumbs' %}
+  <div class="page-head">
+    <h1>{{ collection.title | escape }}</h1>
+    {%- if collection.description != blank -%}<div class="prose">{{ collection.description }}</div>{%- endif -%}
+  </div>
+
+  {%- paginate collection.products by section.settings.per_page -%}
+    <div class="collection-layout">
+      {%- if collection.filters.size > 0 -%}
+        <div>
+          <button type="button" class="btn btn--secondary filter-toggle" data-filter-toggle aria-expanded="false" aria-controls="filters-{{ section.id }}">Filter</button>
+          <div class="filters-wrap" id="filters-{{ section.id }}" data-filters-wrap>
+            <form class="filters" data-filter-form method="get" action="{{ collection.url }}" aria-label="Filter products">
+              {%- if collection.sort_by != blank -%}<input type="hidden" name="sort_by" value="{{ collection.sort_by }}">{%- endif -%}
+              {%- for filter in collection.filters -%}
+                <details{% if filter.active_values.size > 0 or filter.min_value.value or filter.max_value.value %} open{% endif %}>
+                  <summary>{{ filter.label | escape }} {% render 'icon', name: 'chevron-down', size: 18 %}</summary>
+                  {%- if filter.type == 'price_range' -%}
+                    <div class="price-range">
+                      <div class="field"><label for="min-{{ filter.min_value.param_name }}">From (£)</label><input class="input" type="number" id="min-{{ filter.min_value.param_name }}" name="{{ filter.min_value.param_name }}" min="0" max="{{ filter.range_max | money_without_currency | remove: ',' }}" inputmode="decimal" {% if filter.min_value.value %}value="{{ filter.min_value.value | money_without_currency | remove: ',' }}"{% endif %}></div>
+                      <div class="field"><label for="max-{{ filter.max_value.param_name }}">To (£)</label><input class="input" type="number" id="max-{{ filter.max_value.param_name }}" name="{{ filter.max_value.param_name }}" min="0" max="{{ filter.range_max | money_without_currency | remove: ',' }}" inputmode="decimal" {% if filter.max_value.value %}value="{{ filter.max_value.value | money_without_currency | remove: ',' }}"{% endif %}></div>
+                    </div>
+                  {%- else -%}
+                    <ul class="filters__list">
+                      {%- for value in filter.values -%}
+                        <li>
+                          <label class="check">
+                            <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>
+                            <span>{{ value.label | escape }} ({{ value.count }})</span>
+                          </label>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+                </details>
+              {%- endfor -%}
+              <div class="filters__apply">
+                <button type="submit" class="btn btn--primary btn--block">Apply filters</button>
+                {%- if collection.filters.size > 0 -%}<a class="drawer__link" href="{{ collection.url }}{% if collection.sort_by != blank %}?sort_by={{ collection.sort_by }}{% endif %}">Clear all</a>{%- endif -%}
+              </div>
+            </form>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <div class="collection-main"{% if collection.filters.size == 0 %} style="grid-column: 1 / -1"{% endif %}>
+        <div class="toolbar">
+          <p class="toolbar__count" role="status">{{ collection.products_count }} {% if collection.products_count == 1 %}product{% else %}products{% endif %}</p>
+          <div>
+            <label class="visually-hidden" for="sort-{{ section.id }}">Sort by</label>
+            <select class="select" id="sort-{{ section.id }}" data-sort-select>
+              {%- for option in collection.sort_options -%}
+                <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+              {%- endfor -%}
+            </select>
+          </div>
+        </div>
+
+        {%- if collection.products.size == 0 -%}
+          <div class="empty-state">
+            <h2>No products found</h2>
+            <p>Try removing a filter, or search for what you need.</p>
+            <a class="btn btn--primary" href="{{ collection.url }}">Clear filters</a>
+          </div>
+        {%- else -%}
+          <div class="grid-products">
+            {%- for product in collection.products -%}
+              {%- assign is_lazy = true -%}{%- if forloop.index <= 4 -%}{%- assign is_lazy = false -%}{%- endif -%}
+              {% render 'product-card', product: product, lazy: is_lazy %}
+            {%- endfor -%}
+          </div>
+          {% render 'pagination', paginate: paginate %}
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endpaginate -%}
+</div>
+
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "CollectionPage", "name": {{ collection.title | json }}, "url": {{ shop.url | append: collection.url | json }} }
+</script>
+
+{% schema %}
+{
+  "name": "Collection page",
+  "settings": [{ "type": "range", "id": "per_page", "label": "Products per page", "min": 12, "max": 48, "step": 4, "default": 24 }]
+}
+{% endschema %}

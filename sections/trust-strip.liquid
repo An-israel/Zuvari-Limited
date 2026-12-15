@@ -1,0 +1,37 @@
+{%- liquid
+  assign any = false
+  if settings.trust_delivery_on
+    assign any = true
+  endif
+  if settings.trust_returns_on
+    assign any = true
+  endif
+  if settings.trust_secure_on
+    assign any = true
+  endif
+  if settings.trust_support_on
+    assign any = true
+  endif
+  if settings.trust_quality_on
+    assign any = true
+  endif
+-%}
+{%- if any -%}
+<section class="trust-strip" aria-label="Why shop with us">
+  <div class="container trust">
+    {%- if settings.trust_delivery_on -%}<div class="trust__item">{% render 'icon', name: 'truck', size: 32 %}<div><p class="trust__title">{{ settings.trust_delivery_text | escape }}</p><p class="trust__sub">{{ settings.trust_delivery_sub | escape }}</p></div></div>{%- endif -%}
+    {%- if settings.trust_returns_on -%}<div class="trust__item">{% render 'icon', name: 'returns', size: 32 %}<div><p class="trust__title">{{ settings.trust_returns_text | escape }}</p><p class="trust__sub">{{ settings.trust_returns_sub | escape }}</p></div></div>{%- endif -%}
+    {%- if settings.trust_secure_on -%}<div class="trust__item">{% render 'icon', name: 'lock', size: 32 %}<div><p class="trust__title">{{ settings.trust_secure_text | escape }}</p><p class="trust__sub">{{ settings.trust_secure_sub | escape }}</p></div></div>{%- endif -%}
+    {%- if settings.trust_support_on -%}<div class="trust__item">{% render 'icon', name: 'support', size: 32 %}<div><p class="trust__title">{{ settings.trust_support_text | escape }}</p><p class="trust__sub">{{ settings.trust_support_sub | escape }}</p></div></div>{%- endif -%}
+    {%- if settings.trust_quality_on -%}<div class="trust__item">{% render 'icon', name: 'quality', size: 32 %}<div><p class="trust__title">{{ settings.trust_quality_text | escape }}</p><p class="trust__sub">{{ settings.trust_quality_sub | escape }}</p></div></div>{%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Trust strip",
+  "settings": [{ "type": "paragraph", "content": "Each point appears only when switched on in Theme settings > Delivery, returns and trust. Switch a point on only when it is true for the business." }],
+  "presets": [{ "name": "Trust strip" }]
+}
+{% endschema %}

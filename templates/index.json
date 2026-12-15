@@ -1,0 +1,87 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {}
+    },
+    "trust": {
+      "type": "trust-strip",
+      "settings": {}
+    },
+    "categories": {
+      "type": "category-tiles",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "heading": "Shop by category"
+      }
+    },
+    "solve": {
+      "type": "solve-it",
+      "blocks": {
+        "n1": {
+          "type": "need",
+          "settings": {
+            "title": "Cluttered cupboards",
+            "text": "Storage and organisers"
+          }
+        },
+        "n2": {
+          "type": "need",
+          "settings": {
+            "title": "Slow kitchen jobs",
+            "text": "Handy kitchen helpers"
+          }
+        },
+        "n3": {
+          "type": "need",
+          "settings": {
+            "title": "A messy car",
+            "text": "Tidy, clean, organised"
+          }
+        }
+      },
+      "block_order": [
+        "n1",
+        "n2",
+        "n3"
+      ],
+      "settings": {
+        "heading": "What do you need to sort out?"
+      }
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Popular right now",
+        "count": 8
+      }
+    },
+    "reviews": {
+      "type": "reviews-band",
+      "blocks": {},
+      "block_order": [],
+      "settings": {}
+    },
+    "blog": {
+      "type": "blog-cards",
+      "settings": {
+        "heading": "Ideas and guides"
+      }
+    },
+    "news": {
+      "type": "newsletter",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "trust",
+    "categories",
+    "solve",
+    "featured",
+    "reviews",
+    "blog",
+    "news"
+  ]
+}

@@ -1,0 +1,39 @@
+{%- comment -%} Organisation and WebSite (with SearchAction) JSON-LD. Only facts entered in Theme settings are output. {%- endcomment -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": {{ shop.url | append: '/#organization' | json }},
+      "name": {{ settings.trading_name | default: shop.name | json }},
+      "legalName": {{ settings.legal_name | json }},
+      "url": {{ shop.url | json }}
+      {%- if settings.logo != blank %},
+      "logo": {{ settings.logo | image_url: width: 600 | prepend: 'https:' | json }}
+      {%- endif -%}
+      {%- if settings.contact_email != blank or settings.contact_phone != blank %},
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "areaServed": "GB"
+        {%- if settings.contact_email != blank %}, "email": {{ settings.contact_email | json }}{% endif -%}
+        {%- if settings.contact_phone != blank %}, "telephone": {{ settings.contact_phone | json }}{% endif %}
+      }
+      {%- endif %}
+    },
+    {
+      "@type": "WebSite",
+      "@id": {{ shop.url | append: '/#website' | json }},
+      "url": {{ shop.url | json }},
+      "name": {{ shop.name | json }},
+      "publisher": { "@id": {{ shop.url | append: '/#organization' | json }} },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {{ shop.url | append: routes.search_url | append: '?q={search_term_string}' | json }},
+        "query-input": "required name=search_term_string"
+      }
+    }
+  ]
+}
+</script>

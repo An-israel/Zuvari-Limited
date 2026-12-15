@@ -1,0 +1,17 @@
+{%- comment -%}
+  Star rating, shown ONLY when real review data exists (the standard reviews.rating
+  metafields written by a reviews app) and the owner has switched reviews on.
+  Params: product
+{%- endcomment -%}
+{%- if settings.reviews_enabled and product.metafields.reviews.rating.value != blank -%}
+  {%- assign rating_value = product.metafields.reviews.rating.value.rating | default: 0 | times: 1.0 -%}
+  {%- assign rating_count = product.metafields.reviews.rating_count.value | default: 0 -%}
+  {%- if rating_count > 0 -%}
+    <div class="rating" role="img" aria-label="Rated {{ rating_value | round: 1 }} out of 5 from {{ rating_count }} verified reviews">
+      <span class="rating__stars" aria-hidden="true" style="--rating: {{ rating_value }}">
+        {%- for i in (1..5) %}{% render 'icon', name: 'star', size: 16 %}{% endfor -%}
+      </span>
+      <span class="rating__count">({{ rating_count }})</span>
+    </div>
+  {%- endif -%}
+{%- endif -%}

@@ -1,0 +1,137 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "ZUVGO",
+    "theme_version": "0.1.0",
+    "theme_author": "Zuvari Limited",
+    "theme_documentation_url": "https://github.com/An-israel/Zuvari-Limited",
+    "theme_support_url": "https://github.com/An-israel/Zuvari-Limited/issues"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "header", "content": "Logo (swap in the approved logo here)" },
+      { "type": "image_picker", "id": "logo", "label": "Logo (dark, for the white header)" },
+      { "type": "image_picker", "id": "logo_reversed", "label": "Logo (light, for the dark footer)" },
+      { "type": "range", "id": "logo_width", "min": 80, "max": 280, "step": 10, "unit": "px", "label": "Logo width on desktop", "default": 170 },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon", "info": "Square PNG, at least 48 x 48 px." },
+      { "type": "text", "id": "tagline", "label": "Tagline", "default": "Smart Solutions. Better Everyday Living." }
+    ]
+  },
+  {
+    "name": "Colours",
+    "settings": [
+      { "type": "paragraph", "content": "These are the ZUVGO brand colours. Gold is for decoration and for use on forest green only: never for text on white or cream." },
+      { "type": "color", "id": "color_forest", "label": "Forest (primary)", "default": "#123D36" },
+      { "type": "color", "id": "color_forest_dark", "label": "Forest, dark (hover, footer)", "default": "#0D2E29" },
+      { "type": "color", "id": "color_cream", "label": "Cream (section backgrounds)", "default": "#F7F5EF" },
+      { "type": "color", "id": "color_white", "label": "White (main background)", "default": "#FFFFFF" },
+      { "type": "color", "id": "color_charcoal", "label": "Charcoal (text)", "default": "#222222" },
+      { "type": "color", "id": "color_gold", "label": "Gold (accent)", "default": "#D5A34B" },
+      { "type": "color", "id": "color_gold_text", "label": "Antique gold (gold-toned text on light)", "default": "#886830" },
+      { "type": "color", "id": "color_muted", "label": "Muted (secondary text)", "default": "#5F6368" },
+      { "type": "color", "id": "color_line", "label": "Lines and borders", "default": "#E6E0D4" },
+      { "type": "color", "id": "color_success", "label": "Success", "default": "#1E7F4F" },
+      { "type": "color", "id": "color_error", "label": "Error", "default": "#B42318" }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      { "type": "select", "id": "heading_font", "label": "Heading font", "default": "montserrat", "options": [
+        { "value": "montserrat", "label": "Montserrat (Pairing 1)" },
+        { "value": "fraunces", "label": "Fraunces (Pairing 2)" }
+      ] },
+      { "type": "select", "id": "body_font", "label": "Body font", "default": "poppins", "options": [
+        { "value": "poppins", "label": "Poppins (Pairing 1)" },
+        { "value": "dm-sans", "label": "DM Sans (Pairing 2)" }
+      ] },
+      { "type": "paragraph", "content": "Body text is 17px on mobile and 18px on desktop, so older customers can read it comfortably. That is fixed on purpose." }
+    ]
+  },
+  {
+    "name": "Announcement bar",
+    "settings": [
+      { "type": "checkbox", "id": "announcement_enabled", "label": "Show announcement bar", "default": false },
+      { "type": "text", "id": "announcement_text", "label": "Message", "info": "Only a genuine message, for example your real free-delivery offer. Never fake urgency." },
+      { "type": "url", "id": "announcement_link", "label": "Link" }
+    ]
+  },
+  {
+    "name": "Delivery, returns and trust",
+    "settings": [
+      { "type": "paragraph", "content": "Every claim below is OFF until you switch it on and confirm it is true. Nothing here is invented." },
+      { "type": "text", "id": "free_delivery_threshold", "label": "Free delivery threshold (£)", "info": "Leave blank for none. Example: 40. Shows a progress bar in the basket." },
+      { "type": "header", "content": "Near the Add to basket button" },
+      { "type": "text", "id": "delivery_summary", "label": "Delivery summary", "info": "Example: Delivered in 2 to 4 working days from £3.49. [TO CONFIRM carrier and rates]" },
+      { "type": "text", "id": "returns_summary", "label": "Returns summary", "info": "Example: 30-day returns. [TO CONFIRM policy]" },
+      { "type": "text", "id": "secure_note", "label": "Secure checkout note", "info": "Only if true, for example: Secure checkout by Shopify." },
+      { "type": "header", "content": "Trust strip: five claims" },
+      { "type": "checkbox", "id": "trust_delivery_on", "label": "Show: Fast UK delivery", "default": false },
+      { "type": "text", "id": "trust_delivery_text", "label": "Delivery text", "default": "Fast UK delivery" },
+      { "type": "text", "id": "trust_delivery_sub", "label": "Delivery detail", "info": "Example: Tracked, 2 to 4 working days. [TO CONFIRM timing]" },
+      { "type": "checkbox", "id": "trust_returns_on", "label": "Show: Easy returns", "default": false },
+      { "type": "text", "id": "trust_returns_text", "label": "Returns text", "default": "Easy returns" },
+      { "type": "text", "id": "trust_returns_sub", "label": "Returns detail" },
+      { "type": "checkbox", "id": "trust_secure_on", "label": "Show: Secure payment", "default": false },
+      { "type": "text", "id": "trust_secure_text", "label": "Secure payment text", "default": "Secure payment" },
+      { "type": "text", "id": "trust_secure_sub", "label": "Secure payment detail" },
+      { "type": "checkbox", "id": "trust_quality_on", "label": "Show: Quality assured", "default": false },
+      { "type": "text", "id": "trust_quality_text", "label": "Quality text", "default": "Quality assured" },
+      { "type": "text", "id": "trust_quality_sub", "label": "Quality detail" },
+      { "type": "checkbox", "id": "trust_support_on", "label": "Show: Friendly support", "default": false },
+      { "type": "text", "id": "trust_support_text", "label": "Support text", "default": "Friendly support" },
+      { "type": "text", "id": "trust_support_sub", "label": "Support detail" },
+      { "type": "header", "content": "Stock messages" },
+      { "type": "range", "id": "low_stock_threshold", "min": 0, "max": 20, "step": 1, "label": "Show 'Only N left' at or below", "default": 5, "info": "Only shown when inventory is tracked. 0 turns it off." }
+    ]
+  },
+  {
+    "name": "Reviews",
+    "settings": [
+      { "type": "checkbox", "id": "reviews_enabled", "label": "Show star ratings and review bands", "default": false, "info": "Turn on only once a reviews app is collecting verified-buyer reviews. Stars appear only for products that have real ratings." }
+    ]
+  },
+  {
+    "name": "Company details (footer)",
+    "settings": [
+      { "type": "text", "id": "legal_name", "label": "Legal name", "default": "Zuvari Limited" },
+      { "type": "text", "id": "trading_name", "label": "Trading name", "default": "ZUVGO Sales" },
+      { "type": "text", "id": "company_number", "label": "Company number", "info": "Registered in England and Wales. Leave blank until confirmed." },
+      { "type": "textarea", "id": "registered_office", "label": "Registered office address" },
+      { "type": "text", "id": "vat_number", "label": "VAT number", "info": "Only if VAT registered." },
+      { "type": "text", "id": "contact_email", "label": "Contact email", "default": "admin@zuvari.co.uk" },
+      { "type": "text", "id": "contact_phone", "label": "Contact phone", "default": "+44 7508 397080" },
+      { "type": "text", "id": "response_time", "label": "Reply time", "info": "Example: We reply within 1 working day. [TO CONFIRM]" }
+    ]
+  },
+  {
+    "name": "WhatsApp chat button",
+    "settings": [
+      { "type": "checkbox", "id": "whatsapp_enabled", "label": "Show WhatsApp button", "default": true },
+      { "type": "text", "id": "whatsapp_number", "label": "Number (digits only, with country code)", "default": "447508397080" },
+      { "type": "text", "id": "whatsapp_message", "label": "Pre-filled message", "default": "Hello ZUVGO, I have a question." }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      { "type": "paragraph", "content": "Each link stays hidden until you add its address." },
+      { "type": "text", "id": "social_instagram", "label": "Instagram" },
+      { "type": "text", "id": "social_tiktok", "label": "TikTok" },
+      { "type": "text", "id": "social_facebook", "label": "Facebook" },
+      { "type": "text", "id": "social_ebay", "label": "eBay" },
+      { "type": "text", "id": "social_vinted", "label": "Vinted" }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      { "type": "checkbox", "id": "cart_note_enabled", "label": "Allow an order note in the basket", "default": true },
+      { "type": "select", "id": "cart_behaviour", "label": "After adding to basket", "default": "drawer", "options": [
+        { "value": "drawer", "label": "Open the basket drawer" },
+        { "value": "page", "label": "Go to the basket page" }
+      ] }
+    ]
+  }
+]

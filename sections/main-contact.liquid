@@ -1,0 +1,31 @@
+<div class="container">
+  {% render 'breadcrumbs' %}
+  <div class="page-head"><h1>{{ page.title | escape }}</h1>{%- if page.content != blank -%}<div class="prose">{{ page.content }}</div>{%- endif -%}</div>
+  <div class="contact-grid">
+    {%- form 'contact', class: 'info-card', novalidate: 'novalidate' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="form-message form-message--success" role="status" tabindex="-1" autofocus>Thank you. We have your message and will reply{% if settings.response_time != blank %}: {{ settings.response_time | escape }}{% endif %}.</p>
+      {%- endif -%}
+      {%- if form.errors -%}
+        <div class="form-message form-message--error" role="alert"><p style="margin:0 0 6px"><strong>Please fix the following:</strong></p><ul>{%- for field in form.errors -%}<li><a href="#Contact-{{ field }}">{{ form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] }}</a></li>{%- endfor -%}</ul></div>
+      {%- endif -%}
+      <div class="field"><label for="Contact-name">Your name</label><input class="input" id="Contact-name" name="contact[name]" type="text" autocomplete="name" value="{{ form.name }}"></div>
+      <div class="field"><label for="Contact-email">Email address <span aria-hidden="true">*</span></label><input class="input" id="Contact-email" name="contact[email]" type="email" autocomplete="email" required aria-required="true" value="{{ form.email }}"></div>
+      <div class="field"><label for="Contact-order">Order number (if about an order)</label><input class="input" id="Contact-order" name="contact[order number]" type="text"></div>
+      <div class="field"><label for="Contact-body">How can we help? <span aria-hidden="true">*</span></label><textarea class="input" id="Contact-body" name="contact[body]" required aria-required="true">{{ form.body }}</textarea></div>
+      <p class="field__hint">We use your details only to reply to you. See our <a href="{{ routes.privacy_policy_url }}">Privacy Policy</a>.</p>
+      <button class="btn btn--primary" type="submit">Send message</button>
+    {%- endform -%}
+    <div class="info-card">
+      <h2>Talk to a person</h2>
+      <ul class="prose" style="list-style:none;padding:0">
+        {%- if settings.whatsapp_number != blank -%}<li><strong>WhatsApp:</strong> <a href="https://wa.me/{{ settings.whatsapp_number | replace: '+', '' | replace: ' ', '' }}" target="_blank" rel="noopener" data-whatsapp>{{ settings.contact_phone | default: 'Message us' | escape }}<span class="visually-hidden"> (opens in a new tab)</span></a></li>{%- endif -%}
+        {%- if settings.contact_phone != blank -%}<li><strong>Phone:</strong> <a href="tel:{{ settings.contact_phone | replace: ' ', '' }}">{{ settings.contact_phone | escape }}</a></li>{%- endif -%}
+        {%- if settings.contact_email != blank -%}<li><strong>Email:</strong> <a href="mailto:{{ settings.contact_email }}">{{ settings.contact_email | escape }}</a></li>{%- endif -%}
+        {%- if settings.response_time != blank -%}<li>{{ settings.response_time | escape }}</li>{%- endif -%}
+      </ul>
+      <p><strong>{{ settings.trading_name | escape }}</strong>, a trading name of {{ settings.legal_name | escape }}.{%- if settings.registered_office != blank %} Registered office: {{ settings.registered_office | escape }}.{%- endif -%}</p>
+    </div>
+  </div>
+</div>
+{% schema %}{ "name": "Contact page" }{% endschema %}

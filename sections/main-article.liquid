@@ -1,0 +1,15 @@
+<div class="container">
+  {% render 'breadcrumbs' %}
+  <article class="article">
+    <header class="page-head">
+      <h1>{{ article.title | escape }}</h1>
+      <p class="article__meta"><time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%-d %B %Y' }}</time>{%- if article.author != blank %} &middot; {{ article.author | escape }}{%- endif -%}</p>
+    </header>
+    {%- if article.image -%}<div class="article__image">{{ article.image | image_url: width: 1200 | image_tag: loading: 'eager', widths: '600, 900, 1200', sizes: '(min-width: 800px) 760px, 92vw', alt: article.image.alt | default: '' }}</div>{%- endif -%}
+    <div class="prose">{{ article.content }}</div>
+  </article>
+</div>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "Article", "headline": {{ article.title | json }}, "datePublished": {{ article.published_at | date: '%Y-%m-%d' | json }}, "author": { "@type": "Person", "name": {{ article.author | default: settings.trading_name | json }} }{% if article.image %}, "image": {{ article.image | image_url: width: 1200 | prepend: 'https:' | json }}{% endif %}, "publisher": { "@type": "Organization", "name": {{ settings.legal_name | json }} } }
+</script>
+{% schema %}{ "name": "Article page" }{% endschema %}

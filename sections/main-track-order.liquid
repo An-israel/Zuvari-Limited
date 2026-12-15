@@ -1,0 +1,22 @@
+<div class="container">
+  {% render 'breadcrumbs' %}
+  <div class="page-head"><h1>{{ page.title | escape }}</h1></div>
+  <div class="contact-grid">
+    <div class="prose">
+      <h2>How to follow your order</h2>
+      <ol class="track-steps">
+        <li><span>Look for your <strong>shipping confirmation email</strong>. It contains a tracking link from the carrier.</span></li>
+        <li><span>Or <a href="{{ routes.account_login_url }}">sign in to your account</a> to see every order and its status.</span></li>
+        <li><span>Still stuck? Message us with your order number and we will check for you.</span></li>
+      </ol>
+      {{ page.content }}
+    </div>
+    <div class="info-card">
+      <h2>Ask about an order</h2>
+      <p>Send your order number and the email you used at checkout.</p>
+      <p><a class="btn btn--primary" href="{{ routes.root_url }}pages/contact">Contact us</a></p>
+      {%- if settings.whatsapp_number != blank -%}<p><a class="btn btn--secondary" href="https://wa.me/{{ settings.whatsapp_number | replace: '+', '' | replace: ' ', '' }}?text={{ 'Hello ZUVGO, I would like an update on my order. Order number: ' | url_encode }}" target="_blank" rel="noopener" data-whatsapp>Message on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a></p>{%- endif -%}
+    </div>
+  </div>
+</div>
+{% schema %}{ "name": "Track order page" }{% endschema %}

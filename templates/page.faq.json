@@ -1,0 +1,39 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-faq",
+      "blocks": {
+        "q1": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I track my order?",
+            "answer": "<p>Use the tracking link in your shipping confirmation email, or sign in to your account. [TO CONFIRM: carrier and tracking wording]</p>"
+          }
+        },
+        "q2": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I return something?",
+            "answer": "<p>See our Returns page for the steps. [TO CONFIRM: returns policy approved by the owner]</p>"
+          }
+        },
+        "q3": {
+          "type": "faq",
+          "settings": {
+            "question": "How can I contact you?",
+            "answer": "<p>Use the contact form, email or WhatsApp. Our details are on the Contact page.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

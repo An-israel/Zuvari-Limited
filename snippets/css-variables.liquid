@@ -1,0 +1,32 @@
+{%- comment -%}
+  Design tokens driven by theme settings. The approved brand colours and fonts
+  are changed in Theme settings, so templates never need to be rewritten.
+{%- endcomment -%}
+{%- style -%}
+  :root {
+    --color-forest: {{ settings.color_forest }};
+    --color-forest-dark: {{ settings.color_forest_dark }};
+    --color-cream: {{ settings.color_cream }};
+    --color-white: {{ settings.color_white }};
+    --color-charcoal: {{ settings.color_charcoal }};
+    --color-gold: {{ settings.color_gold }};
+    --color-gold-text: {{ settings.color_gold_text }};
+    --color-muted: {{ settings.color_muted }};
+    --color-line: {{ settings.color_line }};
+    --color-success: {{ settings.color_success }};
+    --color-error: {{ settings.color_error }};
+    --logo-width: {{ settings.logo_width | default: 170 }}px;
+    {%- if settings.heading_font == 'fraunces' %}
+    --font-heading: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --heading-weight: 600;
+    {%- else %}
+    --font-heading: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --heading-weight: 700;
+    {%- endif %}
+    {%- if settings.body_font == 'dm-sans' %}
+    --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    {%- else %}
+    --font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    {%- endif %}
+  }
+{%- endstyle -%}

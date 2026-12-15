@@ -1,0 +1,16 @@
+{%- comment -%}
+  Floating WhatsApp chat link. Plain link (no third-party script), so it loads instantly.
+  On product pages the message includes the product name.
+{%- endcomment -%}
+{%- if settings.whatsapp_enabled and settings.whatsapp_number != blank -%}
+  {%- liquid
+    assign wa_text = settings.whatsapp_message
+    if template.name == 'product'
+      assign wa_text = 'Hello ZUVGO, I have a question about: ' | append: product.title
+    endif
+  -%}
+  <a class="wa-float" href="https://wa.me/{{ settings.whatsapp_number | replace: '+', '' | replace: ' ', '' }}?text={{ wa_text | url_encode }}" target="_blank" rel="noopener" data-whatsapp aria-label="Chat with us on WhatsApp (opens in a new tab)">
+    {% render 'icon', name: 'chat', size: 26 %}
+    <span class="wa-float__label">Chat with us</span>
+  </a>
+{%- endif -%}

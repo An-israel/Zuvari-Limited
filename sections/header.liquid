@@ -1,0 +1,158 @@
+{%- liquid
+  assign menu = linklists[section.settings.menu]
+-%}
+<header class="site-header" data-site-header>
+  <div class="container header__main">
+    <button type="button" class="header__menu-btn" data-menu-open aria-haspopup="dialog" aria-controls="mobile-menu">
+      {% render 'icon', name: 'menu', size: 26 %}
+      <span class="visually-hidden">Menu</span>
+    </button>
+
+    <div class="header__logo">{% render 'logo' %}</div>
+
+    <form class="header__search" action="{{ routes.search_url }}" method="get" role="search" data-predictive-search>
+      <label class="visually-hidden" for="HeaderSearch">Search our shop</label>
+      <input id="HeaderSearch" class="header__search-input" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ section.settings.search_placeholder | escape }}" autocomplete="off" aria-autocomplete="list" aria-controls="PredictiveResults" aria-expanded="false" role="combobox">
+      <button type="submit" class="header__search-btn" aria-label="Search">{% render 'icon', name: 'search', size: 22 %}</button>
+      <div id="PredictiveResults" class="predictive" hidden role="listbox" aria-label="Search suggestions" data-predictive-results></div>
+    </form>
+
+    <div class="header__actions">
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{{ routes.account_url }}" class="header__action">
+          {% render 'icon', name: 'account', size: 26 %}
+          <span class="header__action-label">{% if customer %}Account{% else %}Sign in{% endif %}</span>
+        </a>
+      {%- endif -%}
+      <a href="{{ routes.cart_url }}" class="header__action header__cart" data-cart-open aria-haspopup="dialog">
+        {% render 'icon', name: 'basket', size: 26 %}
+        <span class="header__action-label">Basket</span>
+        <span class="cart-count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+        <span class="visually-hidden">items in basket</span>
+      </a>
+    </div>
+  </div>
+
+  {%- if menu != blank and menu.links.size > 0 -%}
+    <nav class="header__nav" aria-label="Main">
+      <ul class="container nav">
+        {%- for link in menu.links -%}
+          {%- liquid
+            assign show = true
+            if link.type == 'collection_link' and link.object.all_products_count == 0
+              assign show = false
+            endif
+            assign visible_children = 0
+            for child in link.links
+              assign child_ok = true
+              if child.type == 'collection_link' and child.object.all_products_count == 0
+                assign child_ok = false
+              endif
+              if child_ok
+                assign visible_children = visible_children | plus: 1
+              endif
+            endfor
+            if link.links.size > 0 and visible_children == 0 and link.type == 'collection_link'
+              assign show = false
+            endif
+          -%}
+          {%- if show -%}
+            <li class="nav__item">
+              {%- if visible_children > 0 -%}
+                <details class="mega" data-mega>
+                  <summary class="nav__link">{{ link.title | escape }} {% render 'icon', name: 'chevron-down', size: 16 %}</summary>
+                  <div class="mega__panel">
+                    <div class="container mega__grid">
+                      {%- for child in link.links -%}
+                        {%- liquid
+                          assign child_ok = true
+                          if child.type == 'collection_link' and child.object.all_products_count == 0
+                            assign child_ok = false
+                          endif
+                        -%}
+                        {%- if child_ok -%}
+                          <div class="mega__col">
+                            <a class="mega__heading" href="{{ child.url }}">{{ child.title | escape }}</a>
+                            {%- if child.links.size > 0 -%}
+                              <ul>
+                                {%- for grand in child.links -%}
+                                  {%- unless grand.type == 'collection_link' and grand.object.all_products_count == 0 -%}
+                                    <li><a href="{{ grand.url }}">{{ grand.title | escape }}</a></li>
+                                  {%- endunless -%}
+                                {%- endfor -%}
+                              </ul>
+                            {%- endif -%}
+                          </div>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </div>
+                  </div>
+                </details>
+              {%- else -%}
+                <a class="nav__link" href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+              {%- endif -%}
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </nav>
+  {%- endif -%}
+
+  <dialog id="mobile-menu" class="drawer drawer--left" aria-label="Menu" data-menu-dialog>
+    <div class="drawer__head">
+      {% render 'logo' %}
+      <button type="button" class="icon-btn" data-dialog-close aria-label="Close menu">{% render 'icon', name: 'close', size: 26 %}</button>
+    </div>
+    <div class="drawer__body">
+      {%- if menu != blank -%}
+        <ul class="mobile-nav">
+          {%- for link in menu.links -%}
+            {%- liquid
+              assign show = true
+              if link.type == 'collection_link' and link.object.all_products_count == 0
+                assign show = false
+              endif
+            -%}
+            {%- if show -%}
+              <li>
+                {%- if link.links.size > 0 -%}
+                  <details>
+                    <summary>{{ link.title | escape }} {% render 'icon', name: 'chevron-down', size: 20 %}</summary>
+                    <ul>
+                      <li><a href="{{ link.url }}">All {{ link.title | escape }}</a></li>
+                      {%- for child in link.links -%}
+                        {%- unless child.type == 'collection_link' and child.object.all_products_count == 0 -%}
+                          <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+                        {%- endunless -%}
+                      {%- endfor -%}
+                    </ul>
+                  </details>
+                {%- else -%}
+                  <a href="{{ link.url }}">{{ link.title | escape }}</a>
+                {%- endif -%}
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      <div class="mobile-nav__extra">
+        {%- if shop.customer_accounts_enabled -%}
+          <a href="{{ routes.account_url }}">{% render 'icon', name: 'account', size: 22 %} {% if customer %}My account{% else %}Sign in{% endif %}</a>
+        {%- endif -%}
+        {%- if settings.contact_phone != blank -%}
+          <a href="tel:{{ settings.contact_phone | replace: ' ', '' }}">{% render 'icon', name: 'support', size: 22 %} {{ settings.contact_phone | escape }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </dialog>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Main menu", "default": "main-menu", "info": "Collections with no products are hidden automatically." },
+    { "type": "text", "id": "search_placeholder", "label": "Search placeholder", "default": "Search for products, e.g. kitchen storage" }
+  ]
+}
+{% endschema %}

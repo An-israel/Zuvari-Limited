@@ -1,0 +1,172 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign benefit = product.metafields.custom.benefit.value
+  assign dimensions = product.metafields.custom.dimensions.value
+  assign materials = product.metafields.custom.materials.value
+  assign in_the_box = product.metafields.custom.in_the_box.value
+  assign care = product.metafields.custom.care.value
+  assign safety = product.metafields.custom.safety_info
+  assign manufacturer = product.metafields.custom.manufacturer.value
+  assign age_restricted = product.metafields.custom.age_restricted.value
+  assign first_media = product.selected_or_first_available_variant.featured_media | default: product.featured_media
+-%}
+<div class="container" data-product>
+  {% render 'breadcrumbs' %}
+  <div class="product">
+    <div class="product__gallery">
+      <div class="gallery__main">
+        {%- for media in product.media -%}
+          <figure data-media="{{ media.id }}" style="margin:0;height:100%"{% unless media.id == first_media.id %} hidden{% endunless %}>
+            {%- if media.media_type == 'image' -%}
+              {%- assign img_loading = 'lazy' -%}{%- assign img_priority = 'auto' -%}
+              {%- if forloop.first -%}{%- assign img_loading = 'eager' -%}{%- assign img_priority = 'high' -%}{%- endif -%}
+              {{ media | image_url: width: 1200 | image_tag: loading: img_loading, fetchpriority: img_priority, widths: '480, 720, 960, 1200', sizes: '(min-width: 990px) 52vw, 92vw', alt: media.alt | default: product.title }}
+            {%- else -%}
+              {{ media | media_tag: image_size: '1200x', controls: true, loop: false }}
+            {%- endif -%}
+          </figure>
+        {%- else -%}
+          <span class="card__placeholder" aria-hidden="true"></span>
+        {%- endfor -%}
+      </div>
+      {%- if product.media.size > 1 -%}
+        <div class="gallery__thumbs" role="group" aria-label="Product photos">
+          {%- for media in product.media -%}
+            <button type="button" class="gallery__thumb" data-thumb="{{ media.id }}" aria-current="{% if media.id == first_media.id %}true{% else %}false{% endif %}" aria-label="Show photo {{ forloop.index }} of {{ product.media.size }}">
+              {{ media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', widths: '80, 160', sizes: '72px', alt: '' }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="product__info">
+      {%- if product.vendor != blank and section.settings.show_vendor -%}<p class="eyebrow">{{ product.vendor | escape }}</p>{%- endif -%}
+      <h1 class="product__title">{{ product.title | escape }}</h1>
+      {%- if benefit != blank -%}<p class="product__benefit">{{ benefit | escape }}</p>{%- endif -%}
+      {% render 'rating', product: product %}
+      {% render 'price', variant: current_variant, size: 'lg' %}
+
+      {%- form 'product', product, id: 'product-form', data-ajax-cart: '', data-product-form: '' -%}
+        <input type="hidden" name="id" value="{{ current_variant.id }}">
+        {%- unless product.has_only_default_variant -%}
+          {%- for option in product.options_with_values -%}
+            <fieldset class="variant-group" data-option-group>
+              <legend>{{ option.name | escape }}</legend>
+              <div class="variant-options">
+                {%- for value in option.values -%}
+                  <div class="variant-option">
+                    <input type="radio" id="opt-{{ option.position }}-{{ forloop.index }}" name="options[{{ option.name | escape }}]" value="{{ value | escape }}"{% if option.selected_value == value %} checked{% endif %}>
+                    <label for="opt-{{ option.position }}-{{ forloop.index }}">{{ value | escape }}</label>
+                  </div>
+                {%- endfor -%}
+              </div>
+            </fieldset>
+          {%- endfor -%}
+        {%- endunless -%}
+
+        <p class="stock-note" data-stock-note hidden></p>
+
+        <div class="buy-row">
+          <div class="qty" role="group" aria-label="Quantity">
+            <button type="button" class="qty__btn" data-qty-step="-1" aria-label="Decrease quantity">{% render 'icon', name: 'minus', size: 18 %}</button>
+            <label class="visually-hidden" for="qty-{{ section.id }}">Quantity</label>
+            <input class="qty__value" id="qty-{{ section.id }}" type="number" name="quantity" value="1" min="1" inputmode="numeric" data-qty-input style="width:48px">
+            <button type="button" class="qty__btn" data-qty-step="1" aria-label="Increase quantity">{% render 'icon', name: 'plus', size: 18 %}</button>
+          </div>
+          <button type="submit" class="btn btn--primary" data-add-btn{% unless current_variant.available %} aria-disabled="true"{% endunless %}>{% if current_variant.available %}Add to basket{% else %}Sold out{% endif %}</button>
+        </div>
+      {%- endform -%}
+
+      {%- if settings.delivery_summary != blank or settings.returns_summary != blank or settings.secure_note != blank -%}
+        <ul class="reassure">
+          {%- if settings.delivery_summary != blank -%}<li>{% render 'icon', name: 'truck', size: 22 %}<span>{{ settings.delivery_summary | escape }}</span></li>{%- endif -%}
+          {%- if settings.returns_summary != blank -%}<li>{% render 'icon', name: 'returns', size: 22 %}<span>{{ settings.returns_summary | escape }}</span></li>{%- endif -%}
+          {%- if settings.secure_note != blank -%}<li>{% render 'icon', name: 'lock', size: 22 %}<span>{{ settings.secure_note | escape }}</span></li>{%- endif -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if settings.whatsapp_enabled and settings.whatsapp_number != blank -%}
+        <p class="help-line">Questions before you buy? <a href="https://wa.me/{{ settings.whatsapp_number | replace: '+', '' | replace: ' ', '' }}?text={{ 'Hello ZUVGO, I have a question about: ' | append: product.title | url_encode }}" target="_blank" rel="noopener" data-whatsapp>Ask us on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+      {%- endif -%}
+
+      {%- if age_restricted -%}<p class="safety"><strong>Age-restricted item.</strong> Only available to customers of the legal age to buy it.</p>{%- endif -%}
+
+      <div class="accordion">
+        {%- if product.description != blank -%}
+          <details open><summary>Description {% render 'icon', name: 'chevron-down', size: 20 %}</summary><div class="accordion__body prose">{{ product.description }}</div></details>
+        {%- endif -%}
+        {%- if dimensions != blank or materials != blank -%}
+          <details><summary>Size and materials {% render 'icon', name: 'chevron-down', size: 20 %}</summary><div class="accordion__body">
+            {%- if dimensions != blank -%}<p><strong>Size:</strong> {{ dimensions | escape }}</p>{%- endif -%}
+            {%- if materials != blank -%}<p><strong>Materials:</strong> {{ materials | escape }}</p>{%- endif -%}
+          </div></details>
+        {%- endif -%}
+        {%- if in_the_box != blank -%}
+          <details><summary>What is in the box {% render 'icon', name: 'chevron-down', size: 20 %}</summary><div class="accordion__body"><p>{{ in_the_box | escape }}</p></div></details>
+        {%- endif -%}
+        {%- if care != blank -%}
+          <details><summary>Care and use {% render 'icon', name: 'chevron-down', size: 20 %}</summary><div class="accordion__body"><p>{{ care | escape }}</p></div></details>
+        {%- endif -%}
+        {%- if safety != blank -%}
+          <details open><summary>Safety information {% render 'icon', name: 'chevron-down', size: 20 %}</summary><div class="accordion__body safety">{{ safety | metafield_tag }}</div></details>
+        {%- endif -%}
+        {%- if manufacturer != blank -%}
+          <details><summary>Manufacturer {% render 'icon', name: 'chevron-down', size: 20 %}</summary><div class="accordion__body"><p>{{ manufacturer | escape }}</p></div></details>
+        {%- endif -%}
+        {%- if settings.delivery_summary != blank or settings.returns_summary != blank -%}
+          <details><summary>Delivery and returns {% render 'icon', name: 'chevron-down', size: 20 %}</summary><div class="accordion__body">
+            {%- if settings.delivery_summary != blank -%}<p>{{ settings.delivery_summary | escape }}</p>{%- endif -%}
+            {%- if settings.returns_summary != blank -%}<p>{{ settings.returns_summary | escape }}</p>{%- endif -%}
+            <p><a href="{{ routes.root_url }}pages/delivery">Delivery information</a> &middot; <a href="{{ routes.root_url }}pages/returns">Returns information</a></p>
+          </div></details>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sticky-buy" data-sticky-buy aria-hidden="false">
+  <div class="price" style="flex:none"><span>{{ current_variant.price | money }}</span></div>
+  <button type="button" class="btn btn--primary" data-sticky-btn{% unless current_variant.available %} aria-disabled="true"{% endunless %}>{% if current_variant.available %}Add to basket{% else %}Sold out{% endif %}</button>
+</div>
+
+<script type="application/json" data-product-json>{{ product | json }}</script>
+{%- liquid
+  assign ld_image = product.featured_image | image_url: width: 1200
+  assign availability = 'https://schema.org/OutOfStock'
+  if product.available
+    assign availability = 'https://schema.org/InStock'
+  endif
+-%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": {{ product.title | json }},
+  "description": {{ product.description | strip_html | strip_newlines | truncate: 500 | json }},
+  "url": {{ shop.url | append: product.url | json }},
+  {%- if product.featured_image %}"image": {{ ld_image | prepend: 'https:' | json }},{% endif %}
+  {%- if current_variant.sku != blank %}"sku": {{ current_variant.sku | json }},{% endif %}
+  {%- if current_variant.barcode != blank %}"gtin": {{ current_variant.barcode | json }},{% endif %}
+  "brand": { "@type": "Brand", "name": {{ product.vendor | default: settings.trading_name | json }} },
+  {%- if settings.reviews_enabled and product.metafields.reviews.rating_count.value > 0 %}
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": {{ product.metafields.reviews.rating.value.rating | json }}, "reviewCount": {{ product.metafields.reviews.rating_count.value | json }} },
+  {%- endif %}
+  "offers": {
+    "@type": "Offer",
+    "url": {{ shop.url | append: current_variant.url | json }},
+    "priceCurrency": {{ cart.currency.iso_code | json }},
+    "price": {{ current_variant.price | divided_by: 100.0 | json }},
+    "availability": {{ availability | json }},
+    "itemCondition": "https://schema.org/NewCondition"
+  }
+}
+</script>
+
+{% schema %}
+{
+  "name": "Product page",
+  "settings": [{ "type": "checkbox", "id": "show_vendor", "label": "Show brand name above the title", "default": false }]
+}
+{% endschema %}

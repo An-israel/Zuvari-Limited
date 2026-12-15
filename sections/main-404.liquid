@@ -1,0 +1,12 @@
+<div class="container notfound">
+  <p class="eyebrow">Error 404</p>
+  <h1>We cannot find that page</h1>
+  <p>The link may be old, or the page may have moved. Try a search, or head back to the shop.</p>
+  <form class="search-form" style="margin-inline:auto" action="{{ routes.search_url }}" method="get" role="search">
+    <label class="visually-hidden" for="NotFoundSearch">Search our shop</label>
+    <input class="input" id="NotFoundSearch" type="search" name="q" placeholder="Search for a product">
+    <button class="btn btn--primary" type="submit">Search</button>
+  </form>
+  <p><a class="btn btn--secondary" href="{{ routes.all_products_collection_url }}">Shop all products</a></p>
+</div>
+{% schema %}{ "name": "404 page" }{% endschema %}

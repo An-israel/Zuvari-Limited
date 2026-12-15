@@ -1,0 +1,18 @@
+{%- comment -%}
+  Price display. The "was" price appears ONLY when the product has a genuine
+  compare-at price higher than its price (set by the owner in Shopify).
+  Params: variant (or product), size ('lg' optional)
+{%- endcomment -%}
+{%- liquid
+  assign pv = variant | default: product.selected_or_first_available_variant
+  assign on_sale = false
+  if pv.compare_at_price > pv.price
+    assign on_sale = true
+  endif
+-%}
+<div class="price{% if size == 'lg' %} price--lg{% endif %}{% if on_sale %} price--sale{% endif %}" data-price>
+  <span class="price__current" data-price-current>{{ pv.price | money }}</span>
+  {%- if on_sale -%}
+    <span class="price__was"><span class="visually-hidden">Was </span><s data-price-was>{{ pv.compare_at_price | money }}</s></span>
+  {%- endif -%}
+</div>

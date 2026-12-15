@@ -1,0 +1,26 @@
+{%- comment -%} Basket lines used by the drawer and the cart page. Param: cart {%- endcomment -%}
+<ul class="cart-lines" data-cart-lines>
+  {%- for item in cart.items -%}
+    <li class="cart-line" data-line="{{ forloop.index }}">
+      <a class="cart-line__media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+        {%- if item.image -%}{{ item.image | image_url: width: 200 | image_tag: loading: 'lazy', widths: '100, 200', sizes: '90px', alt: item.image.alt | default: item.product.title }}{%- endif -%}
+      </a>
+      <div class="cart-line__info">
+        <a class="cart-line__title" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+        {%- unless item.product.has_only_default_variant -%}
+          <p class="cart-line__variant">{{ item.variant.title | escape }}</p>
+        {%- endunless -%}
+        {% render 'price', variant: item.variant %}
+        <div class="cart-line__controls">
+          <div class="qty" role="group" aria-label="Quantity for {{ item.product.title | escape }}">
+            <button type="button" class="qty__btn" data-line-qty="{{ forloop.index }}" data-qty="{{ item.quantity | minus: 1 }}" aria-label="Decrease quantity">{% render 'icon', name: 'minus', size: 18 %}</button>
+            <span class="qty__value" aria-live="polite">{{ item.quantity }}</span>
+            <button type="button" class="qty__btn" data-line-qty="{{ forloop.index }}" data-qty="{{ item.quantity | plus: 1 }}" aria-label="Increase quantity">{% render 'icon', name: 'plus', size: 18 %}</button>
+          </div>
+          <button type="button" class="link-btn" data-line-qty="{{ forloop.index }}" data-qty="0">Remove<span class="visually-hidden"> {{ item.product.title | escape }}</span></button>
+        </div>
+      </div>
+      <div class="cart-line__total">{{ item.final_line_price | money }}</div>
+    </li>
+  {%- endfor -%}
+</ul>

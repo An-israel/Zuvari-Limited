@@ -1,0 +1,131 @@
+{%- liquid
+  assign shop_menu = linklists[section.settings.shop_menu]
+  assign help_menu = linklists[section.settings.help_menu]
+  assign about_menu = linklists[section.settings.about_menu]
+-%}
+<footer class="site-footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      {% render 'logo', reversed: true %}
+      {%- if settings.tagline != blank -%}<p class="footer__tagline">{{ settings.tagline | escape }}</p>{%- endif -%}
+      <ul class="footer__contact">
+        {%- if settings.contact_email != blank -%}
+          <li><a href="mailto:{{ settings.contact_email }}">{{ settings.contact_email | escape }}</a></li>
+        {%- endif -%}
+        {%- if settings.contact_phone != blank -%}
+          <li><a href="tel:{{ settings.contact_phone | replace: ' ', '' }}">{{ settings.contact_phone | escape }}</a></li>
+        {%- endif -%}
+        {%- if settings.response_time != blank -%}
+          <li class="footer__muted">{{ settings.response_time | escape }}</li>
+        {%- endif -%}
+      </ul>
+    </div>
+
+    {%- assign footer_cols = 'shop,help,about' | split: ',' -%}
+    {%- for pair in footer_cols -%}
+      {%- liquid
+        case pair
+          when 'shop'
+            assign m = shop_menu
+            assign h = 'Shop'
+          when 'help'
+            assign m = help_menu
+            assign h = 'Help'
+          else
+            assign m = about_menu
+            assign h = 'Company'
+        endcase
+      -%}
+      {%- if m != blank and m.links.size > 0 -%}
+        <nav class="footer__col" aria-label="{{ h }}">
+          <h2 class="footer__heading">{{ h }}</h2>
+          <ul>
+            {%- for link in m.links -%}
+              {%- unless link.type == 'collection_link' and link.object.all_products_count == 0 -%}
+                <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+              {%- endunless -%}
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+    {%- endfor -%}
+
+    <div class="footer__col footer__news">
+      <h2 class="footer__heading">{{ section.settings.newsletter_heading | escape }}</h2>
+      <p class="footer__muted">{{ section.settings.newsletter_text | escape }}</p>
+      {%- form 'customer', class: 'newsletter', id: 'FooterNewsletter' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <label class="visually-hidden" for="FooterEmail">Email address</label>
+        <div class="newsletter__row">
+          <input id="FooterEmail" type="email" name="contact[email]" class="input" autocomplete="email" placeholder="Your email address" required{% if form.errors %} aria-invalid="true"{% endif %}>
+          <button type="submit" class="btn btn--gold">Sign up</button>
+        </div>
+        {%- if form.posted_successfully? -%}
+          <p class="form-message form-message--success" role="status">Thank you. You are on the list.</p>
+        {%- elsif form.errors -%}
+          <p class="form-message form-message--error" role="alert">{{ form.errors.messages['email'] | default: 'Please check your email address.' }}</p>
+        {%- endif -%}
+        <p class="footer__muted footer__small">By signing up you agree to receive marketing emails. See our <a href="{{ routes.privacy_policy_url }}">Privacy Policy</a>.</p>
+      {%- endform -%}
+      {%- liquid
+        assign socials = ''
+        if settings.social_instagram != blank
+          assign socials = socials | append: 'Instagram|' | append: settings.social_instagram | append: ';;'
+        endif
+        if settings.social_tiktok != blank
+          assign socials = socials | append: 'TikTok|' | append: settings.social_tiktok | append: ';;'
+        endif
+        if settings.social_facebook != blank
+          assign socials = socials | append: 'Facebook|' | append: settings.social_facebook | append: ';;'
+        endif
+        if settings.social_ebay != blank
+          assign socials = socials | append: 'eBay|' | append: settings.social_ebay | append: ';;'
+        endif
+        if settings.social_vinted != blank
+          assign socials = socials | append: 'Vinted|' | append: settings.social_vinted | append: ';;'
+        endif
+        assign social_list = socials | split: ';;'
+      -%}
+      {%- if social_list.size > 0 -%}
+        <ul class="footer__social" aria-label="Follow us">
+          {%- for s in social_list -%}
+            {%- assign parts = s | split: '|' -%}
+            {%- if parts.size > 1 -%}<li><a href="{{ parts[1] }}" target="_blank" rel="noopener">{{ parts[0] }}<span class="visually-hidden"> (opens in a new tab)</span></a></li>{%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="footer__legal">
+    <div class="container footer__legal-inner">
+      <p>
+        &copy; {{ 'now' | date: '%Y' }} {{ settings.trading_name | default: shop.name | escape }}, a trading name of {{ settings.legal_name | escape }}.
+        {%- if settings.company_number != blank %} Registered in England &amp; Wales, company no. {{ settings.company_number | escape }}.{% endif -%}
+        {%- if settings.registered_office != blank %} Registered office: {{ settings.registered_office | escape }}.{% endif -%}
+        {%- if settings.vat_number != blank %} VAT no. {{ settings.vat_number | escape }}.{% endif -%}
+      </p>
+      <ul class="footer__policies">
+        {%- for policy in shop.policies -%}
+          <li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>
+        {%- endfor -%}
+        <li><a href="{{ routes.root_url }}pages/accessibility">Accessibility</a></li>
+        <li><a href="{{ routes.root_url }}pages/cookie-policy">Cookies</a></li>
+      </ul>
+      <p class="footer__pay">Secure checkout by Shopify Payments.</p>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "link_list", "id": "shop_menu", "label": "Shop links", "default": "footer" },
+    { "type": "link_list", "id": "help_menu", "label": "Help links" },
+    { "type": "link_list", "id": "about_menu", "label": "Company links" },
+    { "type": "text", "id": "newsletter_heading", "label": "Sign-up heading", "default": "Get tips and new arrivals" },
+    { "type": "text", "id": "newsletter_text", "label": "Sign-up text", "default": "Occasional emails. Unsubscribe in one click." }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,17 @@
+{
+  "name": "Footer group",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "shop_menu": "footer",
+        "help_menu": "footer-help",
+        "about_menu": "footer-company",
+        "newsletter_heading": "Get tips and new arrivals",
+        "newsletter_text": "Occasional emails. Unsubscribe in one click."
+      }
+    }
+  },
+  "order": ["footer"]
+}

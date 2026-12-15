@@ -1,0 +1,77 @@
+{%- comment -%}
+  Breadcrumbs plus BreadcrumbList JSON-LD.
+  Params: trail (optional): not used; the trail is built from the template.
+{%- endcomment -%}
+{%- liquid
+  assign crumb_names = 'Home'
+  assign crumb_urls = routes.root_url
+  case template.name
+    when 'collection'
+      assign crumb_names = crumb_names | append: '||' | append: 'Shop'
+      assign crumb_urls = crumb_urls | append: '||' | append: routes.all_products_collection_url
+      assign crumb_names = crumb_names | append: '||' | append: collection.title
+      assign crumb_urls = crumb_urls | append: '||' | append: collection.url
+    when 'product'
+      assign crumb_names = crumb_names | append: '||' | append: 'Shop'
+      assign crumb_urls = crumb_urls | append: '||' | append: routes.all_products_collection_url
+      if collection
+        assign crumb_names = crumb_names | append: '||' | append: collection.title
+        assign crumb_urls = crumb_urls | append: '||' | append: collection.url
+      endif
+      assign crumb_names = crumb_names | append: '||' | append: product.title
+      assign crumb_urls = crumb_urls | append: '||' | append: product.url
+    when 'page'
+      assign crumb_names = crumb_names | append: '||' | append: page.title
+      assign crumb_urls = crumb_urls | append: '||' | append: page.url
+    when 'blog'
+      assign crumb_names = crumb_names | append: '||' | append: blog.title
+      assign crumb_urls = crumb_urls | append: '||' | append: blog.url
+    when 'article'
+      assign crumb_names = crumb_names | append: '||' | append: blog.title
+      assign crumb_urls = crumb_urls | append: '||' | append: blog.url
+      assign crumb_names = crumb_names | append: '||' | append: article.title
+      assign crumb_urls = crumb_urls | append: '||' | append: article.url
+    when 'list-collections'
+      assign crumb_names = crumb_names | append: '||' | append: 'Categories'
+      assign crumb_urls = crumb_urls | append: '||' | append: routes.collections_url
+    when 'search'
+      assign crumb_names = crumb_names | append: '||' | append: 'Search'
+      assign crumb_urls = crumb_urls | append: '||' | append: routes.search_url
+    when 'cart'
+      assign crumb_names = crumb_names | append: '||' | append: 'Basket'
+      assign crumb_urls = crumb_urls | append: '||' | append: routes.cart_url
+  endcase
+  assign names = crumb_names | split: '||'
+  assign urls = crumb_urls | split: '||'
+-%}
+{%- if names.size > 1 -%}
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <ol>
+      {%- for name in names -%}
+        <li>
+          {%- if forloop.last -%}
+            <span aria-current="page">{{ name }}</span>
+          {%- else -%}
+            <a href="{{ urls[forloop.index0] }}">{{ name }}</a>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ol>
+  </nav>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {%- for name in names -%}
+        {
+          "@type": "ListItem",
+          "position": {{ forloop.index }},
+          "name": {{ name | json }},
+          "item": {{ shop.url | append: urls[forloop.index0] | json }}
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  }
+  </script>
+{%- endif -%}

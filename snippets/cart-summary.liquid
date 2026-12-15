@@ -1,0 +1,20 @@
+{%- comment -%} Subtotal + honest free-delivery progress (only if a threshold is set). Param: cart {%- endcomment -%}
+{%- liquid
+  assign threshold = settings.free_delivery_threshold | times: 100
+-%}
+{%- if settings.free_delivery_threshold != blank and threshold > 0 -%}
+  <div class="free-ship">
+    {%- if cart.total_price >= threshold -%}
+      <p><strong>Your order qualifies for free delivery.</strong></p>
+    {%- else -%}
+      {%- assign remaining = threshold | minus: cart.total_price -%}
+      <p>Add <strong>{{ remaining | money }}</strong> more for free delivery.</p>
+      <div class="free-ship__bar" role="presentation"><span style="width: {{ cart.total_price | times: 100 | divided_by: threshold }}%"></span></div>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+<div class="cart-total">
+  <span>Subtotal</span>
+  <strong data-cart-subtotal>{{ cart.total_price | money }}</strong>
+</div>
+<p class="cart-note">Delivery and any discount codes are shown at checkout.</p>
