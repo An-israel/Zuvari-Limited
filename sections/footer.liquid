@@ -105,13 +105,12 @@
         {%- if settings.registered_office != blank %} Registered office: {{ settings.registered_office | escape }}.{% endif -%}
         {%- if settings.vat_number != blank %} VAT no. {{ settings.vat_number | escape }}.{% endif -%}
       </p>
-      <ul class="footer__policies">
-        {%- for policy in shop.policies -%}
-          <li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>
-        {%- endfor -%}
-        <li><a href="{{ routes.root_url }}pages/accessibility">Accessibility</a></li>
-        <li><a href="{{ routes.root_url }}pages/cookie-policy">Cookies</a></li>
-      </ul>
+      {%- assign legal_menu = linklists[section.settings.legal_menu] -%}
+      {%- if legal_menu != blank -%}
+        <ul class="footer__policies">
+          {%- for link in legal_menu.links -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
       <p class="footer__pay">Secure checkout by Shopify Payments.</p>
     </div>
   </div>
@@ -124,6 +123,7 @@
     { "type": "link_list", "id": "shop_menu", "label": "Shop links", "default": "footer" },
     { "type": "link_list", "id": "help_menu", "label": "Help links" },
     { "type": "link_list", "id": "about_menu", "label": "Company links" },
+    { "type": "link_list", "id": "legal_menu", "label": "Legal links (policies, cookies, accessibility)" },
     { "type": "text", "id": "newsletter_heading", "label": "Sign-up heading", "default": "Get tips and new arrivals" },
     { "type": "text", "id": "newsletter_text", "label": "Sign-up text", "default": "Occasional emails. Unsubscribe in one click." }
   ]

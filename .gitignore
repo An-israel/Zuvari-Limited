@@ -2,3 +2,11 @@ node_modules/
 .env
 *.log
 .dev/
+logs/
+reports/
+backups/
+photos/
+test-results/
+playwright-report/
+.lighthouseci/
+catalogue/*.local.csv

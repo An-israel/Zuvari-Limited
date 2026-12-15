@@ -1,0 +1,39 @@
+{
+  "name": "zuvgo-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Theme checks, store setup scripts, product import pipeline and tests for the ZUVGO Shopify store (Zuvari Limited).",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "theme:check": "node scripts/theme-check.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "setup:metafields": "tsx scripts/setup-metafields.ts",
+    "setup:collections": "tsx scripts/setup-collections.ts",
+    "setup:menus": "tsx scripts/setup-menus.ts",
+    "setup:content": "tsx scripts/setup-content.ts",
+    "products:validate": "tsx scripts/validate-products.ts",
+    "products:images": "tsx scripts/prepare-images.ts",
+    "products:import": "tsx scripts/import-products.ts",
+    "report:weekly": "tsx scripts/weekly-report.ts",
+    "backup": "tsx scripts/backup-export.ts",
+    "smoke": "tsx scripts/smoke.ts"
+  },
+  "dependencies": {
+    "csv-parse": "^5.6.0",
+    "csv-stringify": "^6.5.2",
+    "sharp": "^0.34.0"
+  },
+  "devDependencies": {
+    "@lhci/cli": "^0.15.0",
+    "@playwright/test": "^1.50.0",
+    "@axe-core/playwright": "^4.10.0",
+    "@shopify/theme-check-node": "^3.0.0",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

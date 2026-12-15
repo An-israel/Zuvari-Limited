@@ -1,0 +1,36 @@
+<div class="container">
+  {% render 'breadcrumbs' %}
+  <div class="page-head"><h1>{{ page.title | escape }}</h1></div>
+  {%- if page.content != blank -%}<div class="prose">{{ page.content }}</div>{%- endif -%}
+  {%- if settings.reviews_enabled and section.blocks.size > 0 -%}
+    <div class="solve" style="margin-top:32px">
+      {%- for block in section.blocks -%}
+        <figure class="solve__item" style="margin:0" {{ block.shopify_attributes }}>
+          <blockquote style="margin:0 0 12px">{{ block.settings.quote | escape }}</blockquote>
+          <figcaption><strong>{{ block.settings.name | escape }}</strong>{%- if block.settings.source != blank %}, {{ block.settings.source | escape }}{%- endif -%}</figcaption>
+        </figure>
+      {%- endfor -%}
+    </div>
+  {%- else -%}
+    <div class="info-card" style="max-width:640px;margin-top:24px">
+      <h2>Reviews coming soon</h2>
+      <p>We only show genuine reviews from customers who have bought from us. We do not have any to show yet. Bought something? We would love to hear how it went.</p>
+      <a class="btn btn--primary" href="{{ routes.root_url }}pages/contact">Tell us how it went</a>
+    </div>
+  {%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "Reviews page",
+  "max_blocks": 24,
+  "settings": [{ "type": "paragraph", "content": "Add ONLY genuine reviews from real customers, with their permission. When a reviews app is installed, replace this with the app's review block." }],
+  "blocks": [{
+    "type": "review", "name": "Review",
+    "settings": [
+      { "type": "textarea", "id": "quote", "label": "Customer's own words" },
+      { "type": "text", "id": "name", "label": "First name and initial" },
+      { "type": "text", "id": "source", "label": "Where it came from" }
+    ]
+  }]
+}
+{% endschema %}

@@ -1,0 +1,24 @@
+name: Smoke test (live site)
+
+on:
+  schedule:
+    - cron: '30 6 * * *'  # daily health check
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Site address, e.g. https://example.co.uk
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    if: ${{ vars.SMOKE_URL != '' || github.event.inputs.url != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run smoke -- --url "${{ github.event.inputs.url || vars.SMOKE_URL }}"

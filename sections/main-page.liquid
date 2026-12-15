@@ -1,9 +1,6 @@
 <div class="container">
   {% render 'breadcrumbs' %}
   <div class="page-head"><h1>{{ page.title | escape }}</h1></div>
-  {%- if page.metafields.custom.draft_notice.value -%}
-    <p class="draft-banner" role="note"><strong>DRAFT: requires owner and legal approval before publishing.</strong> This text is a starting point written to UK law and must be checked against the real business details.</p>
-  {%- endif -%}
   <div class="prose">{{ page.content }}</div>
 </div>
 {% schema %}{ "name": "Page" }{% endschema %}

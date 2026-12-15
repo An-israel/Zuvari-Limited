@@ -1,0 +1,25 @@
+name: Deploy to unpublished preview theme
+
+# Manual only. This workflow NEVER publishes the live theme. Publishing is a manual step in
+# Shopify admin (or `shopify theme publish`) after the owner has signed off.
+# Needs repository secrets: SHOPIFY_FLAG_STORE (your-store.myshopify.com) and SHOPIFY_CLI_THEME_TOKEN
+# (a Theme Access password for a user with theme permissions).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --global @shopify/cli@latest
+      - name: Push to a new unpublished theme
+        env:
+          SHOPIFY_FLAG_STORE: ${{ secrets.SHOPIFY_FLAG_STORE }}
+          SHOPIFY_CLI_THEME_TOKEN: ${{ secrets.SHOPIFY_CLI_THEME_TOKEN }}
+        run: shopify theme push --unpublished --theme "ZUVGO preview ${GITHUB_SHA::7}" --ignore "zuvgo-brand/*" --ignore "reference/*" --ignore "docs/*" --ignore "scripts/*" --ignore "tests/*" --ignore "catalogue/*" --ignore "content/*" --ignore "node_modules/*"

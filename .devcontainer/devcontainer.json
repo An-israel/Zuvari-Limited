@@ -1,0 +1,6 @@
+{
+  "name": "ZUVGO store tooling",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "postCreateCommand": "npm ci && npx playwright install --with-deps chromium",
+  "customizations": { "vscode": { "extensions": ["Shopify.theme-check-vscode", "Shopify.shopify-liquid", "dbaeumer.vscode-eslint"] } }
+}
