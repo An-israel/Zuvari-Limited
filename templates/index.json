@@ -10,8 +10,66 @@
     },
     "categories": {
       "type": "category-tiles",
-      "blocks": {},
-      "block_order": [],
+      "blocks": {
+        "t0": {
+          "type": "tile",
+          "settings": {
+            "collection": "kitchen-dining"
+          }
+        },
+        "t1": {
+          "type": "tile",
+          "settings": {
+            "collection": "home-organisation"
+          }
+        },
+        "t2": {
+          "type": "tile",
+          "settings": {
+            "collection": "cleaning-laundry"
+          }
+        },
+        "t3": {
+          "type": "tile",
+          "settings": {
+            "collection": "bathroom"
+          }
+        },
+        "t4": {
+          "type": "tile",
+          "settings": {
+            "collection": "bedroom-living"
+          }
+        },
+        "t5": {
+          "type": "tile",
+          "settings": {
+            "collection": "bags-accessories"
+          }
+        },
+        "t6": {
+          "type": "tile",
+          "settings": {
+            "collection": "kids"
+          }
+        },
+        "t7": {
+          "type": "tile",
+          "settings": {
+            "collection": "everyday-essentials"
+          }
+        }
+      },
+      "block_order": [
+        "t0",
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7"
+      ],
       "settings": {
         "heading": "Shop by category"
       }
@@ -53,8 +111,9 @@
     "featured": {
       "type": "featured-collection",
       "settings": {
-        "heading": "Popular right now",
-        "count": 8
+        "heading": "Best sellers",
+        "count": 8,
+        "collection": "best-sellers"
       }
     },
     "reviews": {
@@ -72,14 +131,23 @@
     "news": {
       "type": "newsletter",
       "settings": {}
+    },
+    "new": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "New arrivals",
+        "count": 4,
+        "collection": "new-arrivals"
+      }
     }
   },
   "order": [
     "hero",
-    "trust",
     "categories",
     "solve",
     "featured",
+    "trust",
+    "new",
     "reviews",
     "blog",
     "news"

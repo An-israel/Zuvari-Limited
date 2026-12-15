@@ -370,6 +370,8 @@ body.template-index #MainContent { padding-bottom: 0; }
 .footer__legal { border-top: 1px solid rgba(255, 255, 255, .15); padding-block: var(--space-4); font-size: .85rem; color: #C9D2CE; }
 .footer__legal-inner { display: grid; gap: 12px; }
 .footer__policies { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.footer__payments { display: flex; flex-wrap: wrap; gap: 8px; }
+.icon--payment { width: 40px; height: 26px; }
 .footer__policies a { display: inline-block; padding: 8px 0; }
 .site-footer .input { border-color: transparent; }
 .site-footer .form-message { color: var(--color-charcoal); }

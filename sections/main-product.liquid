@@ -1,6 +1,7 @@
 {%- liquid
   assign current_variant = product.selected_or_first_available_variant
   assign benefit = product.metafields.custom.benefit.value
+  assign solves = product.metafields.custom.solves.value
   assign dimensions = product.metafields.custom.dimensions.value
   assign materials = product.metafields.custom.materials.value
   assign in_the_box = product.metafields.custom.in_the_box.value
@@ -96,6 +97,9 @@
         {%- if product.description != blank -%}
           <details open><summary>Description {% render 'icon', name: 'chevron-down', size: 20 %}</summary><div class="accordion__body prose">{{ product.description }}</div></details>
         {%- endif -%}
+        {%- if solves != blank -%}
+          <details><summary>What it solves {% render 'icon', name: 'chevron-down', size: 20 %}</summary><div class="accordion__body"><p>{{ solves | escape | newline_to_br }}</p></div></details>
+        {%- endif -%}
         {%- if dimensions != blank or materials != blank -%}
           <details><summary>Size and materials {% render 'icon', name: 'chevron-down', size: 20 %}</summary><div class="accordion__body">
             {%- if dimensions != blank -%}<p><strong>Size:</strong> {{ dimensions | escape }}</p>{%- endif -%}
@@ -103,10 +107,10 @@
           </div></details>
         {%- endif -%}
         {%- if in_the_box != blank -%}
-          <details><summary>What is in the box {% render 'icon', name: 'chevron-down', size: 20 %}</summary><div class="accordion__body"><p>{{ in_the_box | escape }}</p></div></details>
+          <details><summary>What is in the box {% render 'icon', name: 'chevron-down', size: 20 %}</summary><div class="accordion__body"><p>{{ in_the_box | escape | newline_to_br }}</p></div></details>
         {%- endif -%}
         {%- if care != blank -%}
-          <details><summary>Care and use {% render 'icon', name: 'chevron-down', size: 20 %}</summary><div class="accordion__body"><p>{{ care | escape }}</p></div></details>
+          <details><summary>Care and use {% render 'icon', name: 'chevron-down', size: 20 %}</summary><div class="accordion__body"><p>{{ care | escape | newline_to_br }}</p></div></details>
         {%- endif -%}
         {%- if safety != blank -%}
           <details open><summary>Safety information {% render 'icon', name: 'chevron-down', size: 20 %}</summary><div class="accordion__body safety">{{ safety | metafield_tag }}</div></details>

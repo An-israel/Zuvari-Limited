@@ -111,7 +111,11 @@
           {%- for link in legal_menu.links -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}
         </ul>
       {%- endif -%}
-      <p class="footer__pay">Secure checkout by Shopify Payments.</p>
+      {%- if shop.enabled_payment_types.size > 0 -%}
+        <ul class="footer__payments" aria-label="Accepted payment methods">
+          {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag: class: 'icon--payment' }}</li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
     </div>
   </div>
 </footer>
